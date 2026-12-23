@@ -1,0 +1,14 @@
+# Upstream firmware clones (separate git repos)
+/PX4-Autopilot/
+/skybrush-ardupilot/
+
+# Local Python environment
+/px4-venv/
+
+# QGroundControl binary and its local settings
+/tools/*.AppImage
+/tools/qgc-home/
+
+# Logs regenerated on every run
+*.log
+*.out
