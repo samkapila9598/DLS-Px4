@@ -1,0 +1,7 @@
+# Python >= 3.8 (tested with the project venv, Python 3.14)
+# leader_follower.py imports only mavsdk_grpc + the standard library.
+mavsdk-grpc==4.6.0
+# transitive dependencies of mavsdk-grpc, pinned to the versions in the tested venv
+grpcio==1.86.1
+protobuf==7.37.1
+typing_extensions==4.16.0

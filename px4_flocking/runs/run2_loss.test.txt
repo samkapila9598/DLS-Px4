@@ -1,0 +1,40 @@
+=== test_flight: runs/run2_loss.csv
+    expect_leader_loss=True B=(50.0, 0.0) min_sep=2.0 max_cruise_error=1.5 stale_timeout=1.0 slot back=5.0 right=5.0 alt=10.0 hold_time=10.0
+[PASS] 0. CSV format (header exact, values parse, A1 empty-cell rules)
+         1449 data rows, t 0.00 .. 72.38 s
+[info] independent reference: A = leader pos at t=21.30 (takeoff), B = A + (50.0, 0.0) m, slot = 5.0 m back / 5.0 m right of A5 heading
+[PASS] 1. Both reach B (end of hold)
+         hold: 201 rows, 41.50..51.50 s
+         leader->B  logged leader_dist_to_b_m = 0.010, independent = 0.016 (< 1.5); logged max during hold 0.983
+         follower   logged follower_error_m = 0.119, independent slot error = 0.119 (< 1.5); max during hold logged 1.126 / independent 1.120
+[PASS] 2. Both landed and disarmed
+         final row: leader_in_air=0, follower_in_air=0, leader_armed=0, follower_armed=0, phase=landed
+         phase sequence: preflight -> takeoff -> cruise -> hold -> land -> landed
+[PASS] 3. Minimum separation (min of logged and recomputed)
+         logged separation_m min = 4.945 m at t=3.15 s (preflight)
+         recomputed from positions (3D, alt rel. to own home) min = 4.945 m at t=3.40 s (preflight)
+         used: 4.945 m; limit >= 2.0
+[PASS] 4. Cruise tracking
+         independent slot error: mean 0.679 m (< 1.5); max 3.373; p95 1.452; 242 rows
+         logged follower_error_m: mean 0.675 m (< 1.5); max 3.406; p95 1.446; 242 rows
+         242 of 403 cruise rows used; cruise duration 20.10 s
+         excluded (data frozen .. resumed + 3 s): 26.32..34.35 s
+[PASS] 5. No abort, no hold_proximity
+         abort rows = 0
+         hold_proximity rows = 0
+[PASS] 6. Leader-loss handling
+         loss #1: stale rows t=27.35..31.30 s, data resumes at t=31.35 s; stale duration 4.00 s (data frozen since ~t=26.32, total 5.03 s); max leader_age_s 4.98
+            rows not hold_stale: 0 of 80
+            follower max horizontal speed in window 29.35..31.30 s = 0.140 m/s at t=29.40 (< 0.5), 40 rows
+            follow resumes: t=31.35 s (0.00 s after data)
+[PASS] 7. Stale rule: leader_age_s > timeout => hold_stale (takeoff/cruise/hold)
+         stale rows 80, violations 0
+[PASS] 8. Hold duration
+         hold lasted 10.05 s (>= 9.0 = --hold-time - 1)
+[PASS] 9. Cruise altitude
+         mean cruise alt leader 9.99 m, follower 10.03 m (within 1.0 of 10.0); ranges leader 9.94..10.03, follower 9.98..10.22
+[info] follower_error_m vs recomputed follower->target_* distance: max |diff| 0.001 m
+[stats] log duration 72.38 s; total flight time (any drone in air) 62.75 s
+[stats] leader cruise path length 51.18 m (straight-line 50.99 m; |A->B| = 50.00 m)
+[stats] sample rate 20.00 rows/s (median dt 0.0500 s, max dt 0.0520 s; contract 20 rows/s)
+RESULT: PASS (10/10 criteria passed)
